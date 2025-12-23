@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="stopwatch">
+            <h1>Stopwatch</h1>
+            <div class="display">
+                <span class="time-part" id="hours">00</span>
+                <span class="separator">:</span>
+                <span class="time-part" id="minutes">00</span>
+                <span class="separator">:</span>
+                <span class="time-part" id="seconds">00</span>
+                <span class="separator">:</span>
+                <span class="time-part" id="milliseconds">00</span>
+            </div>
+            <div class="buttons">
+                <button class="btn start" onclick="startStop()">
+                    <span id="startStopText">Start</span>
+                </button>
+                <button class="btn lap" onclick="recordLap()" id="lapBtn" disabled>
+                    <span>Lap</span>
+                </button>
+                <button class="btn reset" onclick="reset()">Reset</button>
+            </div>
+            <div class="laps" id="lapsContainer">
+                <h2>Lap Times</h2>
+                <div class="laps-list" id="lapsList"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

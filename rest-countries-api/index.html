@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rest Countries Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <div class="hero__text">
+                <p class="eyebrow">restcountries.com</p>
+                <h1>Explore Countries & Territories</h1>
+                <p class="subtitle">Search and filter countries using the free Rest Countries API. View flags, regions, populations, independence, landlocked status, and quick links to maps.</p>
+            </div>
+            <div class="hero__stats" id="stats">
+                <div class="stat">
+                    <div class="stat__number" id="statTotal">--</div>
+                    <div class="stat__label">Results</div>
+                </div>
+                <div class="stat">
+                    <div class="stat__number" id="statIndependent">--</div>
+                    <div class="stat__label">Independent</div>
+                </div>
+                <div class="stat">
+                    <div class="stat__number" id="statLandlocked">--</div>
+                    <div class="stat__label">Landlocked</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="controls">
+            <div class="control control--search">
+                <label for="searchInput">Country name</label>
+                <div class="input-with-icon">
+                    <input id="searchInput" type="text" placeholder="e.g. Canada, Japan, Niger" autocomplete="off">
+                    <button id="searchBtn" aria-label="Search">
+                        <span>Search</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="control">
+                <label for="regionSelect">Region</label>
+                <select id="regionSelect">
+                    <option value="all">All</option>
+                    <option value="Africa">Africa</option>
+                    <option value="Americas">Americas</option>
+                    <option value="Asia">Asia</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Oceania">Oceania</option>
+                    <option value="Antarctic">Antarctic</option>
+                </select>
+            </div>
+
+            <div class="toggles">
+                <label class="toggle">
+                    <input type="checkbox" id="independentToggle">
+                    <span class="toggle__track"></span>
+                    <span class="toggle__label">Independent only</span>
+                </label>
+                <label class="toggle">
+                    <input type="checkbox" id="landlockedToggle">
+                    <span class="toggle__track"></span>
+                    <span class="toggle__label">Landlocked only</span>
+                </label>
+            </div>
+        </section>
+
+        <section id="status" class="status status--info">Loading countries...</section>
+
+        <div id="retryContainer" hidden style="text-align: center; margin-bottom: 20px;">
+            <button class="btn btn--solid" onclick="location.reload()">Reload Page</button>
+            <p style="color: var(--muted); margin-top: 10px; font-size: 0.9rem;">API: https://restcountries.com/v3.1/all</p>
+        </div>
+
+        <section id="compareBar" class="compare-bar" hidden>
+            <div class="compare-bar__content">
+                <p>Comparing:</p>
+                <div class="compare-selected">
+                    <div class="compare-item">
+                        <img class="compare-flag" id="compareFlag1" alt="">
+                        <span id="compareName1"></span>
+                        <button class="close-btn" onclick="removeComparison(1)">✕</button>
+                    </div>
+                    <span class="vs-text">vs</span>
+                    <div class="compare-item">
+                        <img class="compare-flag" id="compareFlag2" alt="">
+                        <span id="compareName2"></span>
+                        <button class="close-btn" onclick="removeComparison(2)">✕</button>
+                    </div>
+                </div>
+                <button class="btn btn--solid" onclick="showComparison()">View Comparison</button>
+            </div>
+        </section>
+
+        <section id="results" class="results" aria-live="polite"></section>
+
+        <div id="comparisonModal" class="modal" hidden>
+            <div class="modal__overlay" onclick="closeComparison()"></div>
+            <div class="modal__content">
+                <button class="modal__close" onclick="closeComparison()">✕</button>
+                <h2>Country Comparison</h2>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th id="compTableHeader1">Country 1</th>
+                                <th id="compTableHeader2">Country 2</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <template id="cardTemplate">
+        <article class="card">
+            <div class="card__header">
+                <div class="flag-wrap">
+                    <img class="flag" alt="Country flag">
+                </div>
+                <div class="card__meta">
+                    <p class="card__eyebrow">CCA2 • <span class="card__cca"></span></p>
+                    <h2 class="card__title"></h2>
+                    <p class="card__auth"></p>
+                </div>
+                <div class="pill-group">
+                    <span class="pill pill--status"></span>
+                    <span class="pill pill--env"></span>
+                </div>
+            </div>
+            <p class="card__desc"></p>
+            <div class="card__footer">
+                <a class="btn btn--ghost" target="_blank" rel="noopener">Open map</a>
+                <button class="btn btn--solid details-btn">Details</button>
+                <button class="btn btn--solid compare-btn">Compare</button>
+            </div>
+            <div class="details" hidden>
+                <p class="details__title">Fast facts</p>
+                <div class="details__list"></div>
+            </div>
+        </article>
+    </template>
+
+    <footer class="footer">
+        <div class="footer__content">
+            <p>Data provided by <a href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">REST Countries API</a></p>
+            <p class="footer__credit">© 2025 REST Countries Explorer</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

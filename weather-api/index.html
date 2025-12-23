@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Weather App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dark-mode-toggle">
+        <button id="darkModeBtn" onclick="toggleDarkMode()">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+    <div class="container">
+        <div class="weather-app">
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Search for a city...">
+                <button onclick="searchWeather()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div id="weatherContainer" class="weather-container">
+                <div class="weather-card">
+                    <h2 id="city">Loading...</h2>
+                    <div class="weather-main">
+                        <div class="temperature-section">
+                            <span id="temperature" class="temperature">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="weather-icon-section">
+                            <i id="weatherIcon" class="fas fa-cloud"></i>
+                            <p id="description">Weather</p>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-box">
+                            <p class="label">Humidity</p>
+                            <p id="humidity" class="value">--%</p>
+                        </div>
+                        <div class="detail-box">
+                            <p class="label">Wind Speed</p>
+                            <p id="windSpeed" class="value">-- m/s</p>
+                        </div>
+                        <div class="detail-box">
+                            <p class="label">Feels Like</p>
+                            <p id="feelsLike" class="value">--°C</p>
+                        </div>
+                        <div class="detail-box">
+                            <p class="label">Pressure</p>
+                            <p id="pressure" class="value">-- hPa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="forecastContainer" class="forecast-container">
+                <!-- Forecast will be added here -->
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
